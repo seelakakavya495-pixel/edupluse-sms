@@ -34,3 +34,12 @@ body{font-family:'Inter',Arial,sans-serif;background:#f8fafc;color:#0f172a}
 .cta p{color:#64748b;font-size:16px}
 footer{text-align:center;padding:30px;color:#94a3b8;font-size:14px}
 @media(max-width:768px){.hero-grid{flex-direction:column}.hero h1{font-size:36px}.nav-links{display:none}}
+/* Features Fix */
+.section{background:#fff}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;max-width:1150px;margin:auto}
+.card{text-align:left;padding:26px;border-radius:18px;border:1px solid #e2e8f0;border-top:4px solid #4f46e5;box-shadow:0 4px 20px rgba(15,23,42,.05);transition:.2s;min-width:0}
+.card:hover{transform:translateY(-5px);box-shadow:0 15px 30px rgba(79,70,229,.15)}
+.card h3{font-size:17px;margin-bottom:8px}
+.card p{font-size:14.5px;line-height:1.6}
+.card a{color:#4f46e5;font-weight:700;text-decoration:none;font-size:14px}
+@media(max-width:768px){.grid-3{grid-template-columns:1fr}}
