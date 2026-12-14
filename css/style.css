@@ -43,3 +43,6 @@ footer{text-align:center;padding:30px;color:#94a3b8;font-size:14px}
 .card p{font-size:14.5px;line-height:1.6}
 .card a{color:#4f46e5;font-weight:700;text-decoration:none;font-size:14px}
 @media(max-width:768px){.grid-3{grid-template-columns:1fr}}
+/* Section Background */
+.section{background:#eef2ff !important}
+.card{background:#fff !important}
