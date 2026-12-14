@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>EduPulse | Student Management System</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <!-- Navigation -->
+    <nav class="navbar">
+      <div class="container nav-container">
+        <a href="index.html" class="brand">
+          <span class="brand-icon">EP</span>
+          <span>EduPulse SMS</span>
+        </a>
+
+        <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">&#9776;</button>
+
+        <ul class="nav-links" id="navLinks">
+          <li><a href="index.html" class="active">Home</a></li>
+          <li><a href="students.html">Student Details</a></li>
+          <li><a href="courses.html">Courses</a></li>
+          <li><a href="dashboard.html">Dashboard</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li data-auth="logged-out"><a href="login.html">Login</a></li>
+          <li data-auth="logged-out"><a href="register.html" class="nav-cta">Register</a></li>
+          <li data-auth="logged-in" style="display: none;">
+            <button type="button" id="navLogoutBtn" class="nav-cta">Logout</button>
+          </li>
+        </ul>
+      </div>
+    </nav>
+
+    <main>
+      <!-- Hero Section -->
+      <section class="hero">
+        <div class="container hero-grid">
+          <div>
+            <span class="hero-badge">Modern Academic Portal</span>
+            <h1>Manage Students, Courses &amp; Academic Progress in One Place</h1>
+            <p>
+              EduPulse is a clean, responsive student management portal built with HTML, CSS,
+              JavaScript, Python Flask, and SQLite. Register students, track enrollments, and
+              access academic records effortlessly.
+            </p>
+            <div class="hero-actions">
+              <a href="register.html" class="btn btn-white">Register New Student</a>
+              <a href="login.html" class="btn btn-outline" style="color: #fff; border-color: rgba(255,255,255,0.5); background: transparent;">
+                Student Login
+              </a>
+            </div>
+          </div>
+
+          <div class="hero-card">
+            <h3>Platform Highlights</h3>
+            <ul class="hero-checklist">
+              <li><span class="check-dot">&#10003;</span> Instant Student Registration &amp; ID Generation</li>
+              <li><span class="check-dot">&#10003;</span> Secure Session-Based Student Login</li>
+              <li><span class="check-dot">&#10003;</span> Personal Dashboard &amp; Profile Editing</li>
+              <li><span class="check-dot">&#10003;</span> Searchable Student Directory &amp; Records</li>
+              <li><span class="check-dot">&#10003;</span> Course Catalog with Live Enrollment</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- Live Campus Statistics -->
+      <section class="section" style="padding-bottom: 1.5rem;">
+        <div class="container">
+          <div class="grid-4">
+            <div class="stat-card">
+              <div class="stat-value" id="statStudents">--</div>
+              <div class="stat-label">Registered Students</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-value" id="statCourses">--</div>
+              <div class="stat-label">Available Courses</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-value" id="statEnrollments">--</div>
+              <div class="stat-label">Course Enrollments</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-value" id="statDepartments">--</div>
+              <div class="stat-label">Academic Departments</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Core Modules Overview -->
+      <section class="section">
+        <div class="container">
+          <div class="section-header">
+            <h2>Everything You Need for Student Administration</h2>
+            <p>Simple navigation and dedicated pages designed for students and academic coordinators.</p>
+          </div>
+
+          <div class="grid-3">
+            <div class="card">
+              <div class="feature-icon">01</div>
+              <h3>Student Registration</h3>
+              <p>Onboard students with validated personal, contact, and department details stored directly in SQLite.</p>
+              <p style="margin-top: 1rem;">
+                <a href="register.html">Go to Registration &rarr;</a>
+              </p>
+            </div>
+
+            <div class="card">
+              <div class="feature-icon">02</div>
+              <h3>Student Dashboard</h3>
+              <p>Log in to view your academic profile, GPA, enrolled courses, and update contact info anytime.</p>
+              <p style="margin-top: 1rem;">
+                <a href="dashboard.html">Open Dashboard &rarr;</a>
+              </p>
+            </div>
+
+            <div class="card">
+              <div class="feature-icon">03</div>
+              <h3>Display Student Details</h3>
+              <p>Browse, search, filter by department, view full student details, edit records, or remove entries.</p>
+              <p style="margin-top: 1rem;">
+                <a href="students.html">View Directory &rarr;</a>
+              </p>
+            </div>
+
+            <div class="card">
+              <div class="feature-icon">04</div>
+              <h3>Course Information</h3>
+              <p>Explore course codes, instructors, schedules, credit hours, and enroll in courses with one click.</p>
+              <p style="margin-top: 1rem;">
+                <a href="courses.html">Explore Courses &rarr;</a>
+              </p>
+            </div>
+
+            <div class="card">
+              <div class="feature-icon">05</div>
+              <h3>Student Login</h3>
+              <p>Sign in securely using your email or Student ID with hashed password authentication.</p>
+              <p style="margin-top: 1rem;">
+                <a href="login.html">Sign In &rarr;</a>
+              </p>
+            </div>
+
+            <div class="card">
+              <div class="feature-icon">06</div>
+              <h3>Support &amp; Contact</h3>
+              <p>Reach out to the student support office for admissions, course advising, or technical help.</p>
+              <p style="margin-top: 1rem;">
+                <a href="contact.html">Contact Us &rarr;</a>
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+      <div class="container footer-content">
+        <p>&copy; 2026 EduPulse Student Management System. Built with Flask &amp; SQLite.</p>
+        <div class="footer-links">
+          <a href="index.html">Home</a>
+          <a href="students.html">Students</a>
+          <a href="courses.html">Courses</a>
+          <a href="contact.html">Contact</a>
+        </div>
+      </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script>
+      // Load live platform stats for the Home Page
+      document.addEventListener("DOMContentLoaded", async () => {
+        try {
+          const stats = await apiRequest("/api/stats");
+          document.getElementById("statStudents").textContent = stats.total_students;
+          document.getElementById("statCourses").textContent = stats.total_courses;
+          document.getElementById("statEnrollments").textContent = stats.total_enrollments;
+          document.getElementById("statDepartments").textContent = stats.total_departments;
+        } catch {
+          // Keep fallback placeholders if backend is offline
+        }
+      });
+    </script>
+  </body>
+</html>

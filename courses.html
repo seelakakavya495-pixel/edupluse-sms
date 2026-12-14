@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Course Information | EduPulse SMS</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <nav class="navbar">
+      <div class="container nav-container">
+        <a href="index.html" class="brand">
+          <span class="brand-icon">EP</span>
+          <span>EduPulse SMS</span>
+        </a>
+        <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">&#9776;</button>
+        <ul class="nav-links" id="navLinks">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="students.html">Student Details</a></li>
+          <li><a href="courses.html" class="active">Courses</a></li>
+          <li><a href="dashboard.html">Dashboard</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li data-auth="logged-out"><a href="login.html">Login</a></li>
+          <li data-auth="logged-out"><a href="register.html" class="nav-cta">Register</a></li>
+          <li data-auth="logged-in" style="display: none;">
+            <button type="button" id="navLogoutBtn" class="nav-cta">Logout</button>
+          </li>
+        </ul>
+      </div>
+    </nav>
+
+    <header class="page-header">
+      <div class="container">
+        <h1>Course Information &amp; Catalog</h1>
+        <p>Explore academic courses, instructor schedules, credit hours, and enroll directly.</p>
+      </div>
+    </header>
+
+    <main style="padding-bottom: 2.5rem;">
+      <div class="container">
+        <div id="coursesAlert" class="alert" role="alert"></div>
+
+        <!-- Search & Filter Toolbar -->
+        <div class="toolbar">
+          <div class="toolbar-controls">
+            <input
+              type="text"
+              id="courseSearch"
+              placeholder="Search courses by title, code, or instructor..."
+            />
+            <select id="courseDeptFilter">
+              <option value="All">All Departments</option>
+              <option value="Computer Science">Computer Science</option>
+              <option value="Data Science">Data Science</option>
+              <option value="Business Administration">Business Administration</option>
+              <option value="Electrical Engineering">Electrical Engineering</option>
+              <option value="Mathematics">Mathematics</option>
+              <option value="Design & Media">Design &amp; Media</option>
+            </select>
+          </div>
+          <a href="dashboard.html" class="btn btn-outline btn-sm">View My Dashboard</a>
+        </div>
+
+        <!-- Courses Grid -->
+        <div id="coursesGrid" class="grid-3">
+          <div class="card">
+            <p style="color: var(--text-muted);">Loading course catalog...</p>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer>
+      <div class="container footer-content">
+        <p>&copy; 2026 EduPulse Student Management System. Built with Flask &amp; SQLite.</p>
+        <div class="footer-links">
+          <a href="index.html">Home</a>
+          <a href="students.html">Students</a>
+          <a href="courses.html">Courses</a>
+          <a href="contact.html">Contact</a>
+        </div>
+      </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script src="js/courses.js"></script>
+  </body>
+</html>

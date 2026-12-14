@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Student Registration | EduPulse SMS</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <nav class="navbar">
+      <div class="container nav-container">
+        <a href="index.html" class="brand">
+          <span class="brand-icon">EP</span>
+          <span>EduPulse SMS</span>
+        </a>
+        <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">&#9776;</button>
+        <ul class="nav-links" id="navLinks">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="students.html">Student Details</a></li>
+          <li><a href="courses.html">Courses</a></li>
+          <li><a href="dashboard.html">Dashboard</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li data-auth="logged-out"><a href="login.html">Login</a></li>
+          <li data-auth="logged-out"><a href="register.html" class="active nav-cta">Register</a></li>
+          <li data-auth="logged-in" style="display: none;">
+            <button type="button" id="navLogoutBtn" class="nav-cta">Logout</button>
+          </li>
+        </ul>
+      </div>
+    </nav>
+
+    <main class="auth-wrapper">
+      <div class="container">
+        <div class="form-card">
+          <div class="form-header">
+            <h2>Student Registration Form</h2>
+            <p>Create a new student account. A unique Student ID will be generated automatically.</p>
+          </div>
+
+          <div id="registerAlert" class="alert" role="alert"></div>
+
+          <form id="registerForm">
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="fullName">Full Name *</label>
+                <input type="text" id="fullName" placeholder="e.g., Sarah Williams" required />
+              </div>
+
+              <div class="form-group">
+                <label for="email">Email Address *</label>
+                <input type="email" id="email" placeholder="sarah@university.edu" required />
+              </div>
+
+              <div class="form-group">
+                <label for="password">Password *</label>
+                <input type="password" id="password" placeholder="Minimum 6 characters" minlength="6" required />
+              </div>
+
+              <div class="form-group">
+                <label for="confirmPassword">Confirm Password *</label>
+                <input type="password" id="confirmPassword" placeholder="Re-enter password" minlength="6" required />
+              </div>
+
+              <div class="form-group">
+                <label for="phone">Phone Number</label>
+                <input type="tel" id="phone" placeholder="+1 (555) 123-4567" />
+              </div>
+
+              <div class="form-group">
+                <label for="dob">Date of Birth</label>
+                <input type="date" id="dob" />
+              </div>
+
+              <div class="form-group">
+                <label for="gender">Gender</label>
+                <select id="gender">
+                  <option value="">Select Gender</option>
+                  <option value="Female">Female</option>
+                  <option value="Male">Male</option>
+                  <option value="Non-binary">Non-binary</option>
+                  <option value="Prefer not to say">Prefer not to say</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="department">Department *</label>
+                <select id="department" required>
+                  <option value="">Select Department</option>
+                  <option value="Computer Science">Computer Science</option>
+                  <option value="Data Science">Data Science</option>
+                  <option value="Business Administration">Business Administration</option>
+                  <option value="Electrical Engineering">Electrical Engineering</option>
+                  <option value="Mathematics">Mathematics</option>
+                  <option value="Design & Media">Design &amp; Media</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="semester">Semester</label>
+                <select id="semester">
+                  <option value="1st Semester">1st Semester</option>
+                  <option value="2nd Semester">2nd Semester</option>
+                  <option value="3rd Semester">3rd Semester</option>
+                  <option value="4th Semester">4th Semester</option>
+                  <option value="5th Semester">5th Semester</option>
+                  <option value="6th Semester">6th Semester</option>
+                  <option value="7th Semester">7th Semester</option>
+                  <option value="8th Semester">8th Semester</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="initialCourse">Enroll in Initial Course (Optional)</label>
+                <select id="initialCourse">
+                  <option value="">-- Choose a course --</option>
+                </select>
+              </div>
+
+              <div class="form-group full-width">
+                <label for="address">Residential Address</label>
+                <input type="text" id="address" placeholder="Street, City, State" />
+              </div>
+            </div>
+
+            <div style="margin-top: 1.5rem;">
+              <button type="submit" class="btn btn-primary btn-block" id="registerBtn">
+                Register Student
+              </button>
+            </div>
+
+            <p style="text-align: center; margin-top: 1.15rem; color: var(--text-muted); font-size: 0.92rem;">
+              Already registered? <a href="login.html"><strong>Sign in here</strong></a>
+            </p>
+          </form>
+        </div>
+      </div>
+    </main>
+
+    <footer>
+      <div class="container footer-content">
+        <p>&copy; 2026 EduPulse Student Management System. Built with Flask &amp; SQLite.</p>
+        <div class="footer-links">
+          <a href="index.html">Home</a>
+          <a href="students.html">Students</a>
+          <a href="courses.html">Courses</a>
+          <a href="contact.html">Contact</a>
+        </div>
+      </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script src="js/auth.js"></script>
+  </body>
+</html>

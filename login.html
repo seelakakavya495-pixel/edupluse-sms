@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Student Login | EduPulse SMS</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <nav class="navbar">
+      <div class="container nav-container">
+        <a href="index.html" class="brand">
+          <span class="brand-icon">EP</span>
+          <span>EduPulse SMS</span>
+        </a>
+        <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">&#9776;</button>
+        <ul class="nav-links" id="navLinks">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="students.html">Student Details</a></li>
+          <li><a href="courses.html">Courses</a></li>
+          <li><a href="dashboard.html">Dashboard</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li data-auth="logged-out"><a href="login.html" class="active">Login</a></li>
+          <li data-auth="logged-out"><a href="register.html" class="nav-cta">Register</a></li>
+          <li data-auth="logged-in" style="display: none;">
+            <button type="button" id="navLogoutBtn" class="nav-cta">Logout</button>
+          </li>
+        </ul>
+      </div>
+    </nav>
+
+    <main class="auth-wrapper">
+      <div class="container">
+        <div class="form-card form-card-sm">
+          <div class="form-header">
+            <h2>Student Login</h2>
+            <p>Sign in with your email address or Student ID to open your dashboard.</p>
+          </div>
+
+          <div class="demo-box">
+            <strong>Demo Student Account:</strong><br />
+            Email: <code>alex.johnson@edupulse.edu</code> (or <code>STU-2026-001</code>)<br />
+            Password: <code>Student@123</code>
+            <div style="margin-top: 0.6rem;">
+              <button type="button" class="btn btn-outline btn-sm" id="fillDemoBtn">
+                Use Demo Credentials
+              </button>
+            </div>
+          </div>
+
+          <div id="loginAlert" class="alert" role="alert"></div>
+
+          <form id="loginForm">
+            <div class="form-group">
+              <label for="identifier">Email or Student ID *</label>
+              <input
+                type="text"
+                id="identifier"
+                placeholder="e.g., alex.johnson@edupulse.edu"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="loginPassword">Password *</label>
+              <input
+                type="password"
+                id="loginPassword"
+                placeholder="Enter your password"
+                required
+              />
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-block" id="loginBtn">
+              Sign In to Dashboard
+            </button>
+
+            <p style="text-align: center; margin-top: 1.15rem; color: var(--text-muted); font-size: 0.92rem;">
+              New student? <a href="register.html"><strong>Create an account</strong></a>
+            </p>
+          </form>
+        </div>
+      </div>
+    </main>
+
+    <footer>
+      <div class="container footer-content">
+        <p>&copy; 2026 EduPulse Student Management System. Built with Flask &amp; SQLite.</p>
+        <div class="footer-links">
+          <a href="index.html">Home</a>
+          <a href="students.html">Students</a>
+          <a href="courses.html">Courses</a>
+          <a href="contact.html">Contact</a>
+        </div>
+      </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script src="js/auth.js"></script>
+  </body>
+</html>

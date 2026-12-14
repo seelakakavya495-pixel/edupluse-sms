@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Display Student Details | EduPulse SMS</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <nav class="navbar">
+      <div class="container nav-container">
+        <a href="index.html" class="brand">
+          <span class="brand-icon">EP</span>
+          <span>EduPulse SMS</span>
+        </a>
+        <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">&#9776;</button>
+        <ul class="nav-links" id="navLinks">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="students.html" class="active">Student Details</a></li>
+          <li><a href="courses.html">Courses</a></li>
+          <li><a href="dashboard.html">Dashboard</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li data-auth="logged-out"><a href="login.html">Login</a></li>
+          <li data-auth="logged-out"><a href="register.html" class="nav-cta">Register</a></li>
+          <li data-auth="logged-in" style="display: none;">
+            <button type="button" id="navLogoutBtn" class="nav-cta">Logout</button>
+          </li>
+        </ul>
+      </div>
+    </nav>
+
+    <header class="page-header">
+      <div class="container">
+        <h1>Student Directory &amp; Details</h1>
+        <p>Search, inspect, edit, or manage all registered student records stored in SQLite.</p>
+      </div>
+    </header>
+
+    <main style="padding-bottom: 2.5rem;">
+      <div class="container">
+        <div id="studentsAlert" class="alert" role="alert"></div>
+
+        <!-- Search & Filter Toolbar -->
+        <div class="toolbar">
+          <div class="toolbar-controls">
+            <input
+              type="text"
+              id="studentSearch"
+              placeholder="Search by name, email, or Student ID..."
+            />
+            <select id="departmentFilter">
+              <option value="All">All Departments</option>
+              <option value="Computer Science">Computer Science</option>
+              <option value="Data Science">Data Science</option>
+              <option value="Business Administration">Business Administration</option>
+              <option value="Electrical Engineering">Electrical Engineering</option>
+              <option value="Mathematics">Mathematics</option>
+              <option value="Design & Media">Design &amp; Media</option>
+            </select>
+          </div>
+          <a href="register.html" class="btn btn-primary btn-sm">+ Register New Student</a>
+        </div>
+
+        <!-- Students Table -->
+        <div class="table-card">
+          <div class="table-responsive">
+            <table>
+              <thead>
+                <tr>
+                  <th>Student ID</th>
+                  <th>Full Name</th>
+                  <th>Department</th>
+                  <th>Semester</th>
+                  <th>GPA</th>
+                  <th>Courses</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="studentsTableBody">
+                <tr>
+                  <td colspan="8" style="text-align: center; padding: 2rem; color: var(--text-muted);">
+                    Loading student records...
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- View Student Details Modal -->
+    <div class="modal-backdrop" id="viewStudentModal">
+      <div class="modal">
+        <div class="modal-header">
+          <h3 style="color: var(--primary-dark);">Student Complete Details</h3>
+          <button type="button" class="modal-close" id="closeViewModal">&times;</button>
+        </div>
+        <div id="viewStudentBody"></div>
+      </div>
+    </div>
+
+    <!-- Edit Student Modal -->
+    <div class="modal-backdrop" id="editStudentModal">
+      <div class="modal">
+        <div class="modal-header">
+          <h3 style="color: var(--primary-dark);">Edit Student Record</h3>
+          <button type="button" class="modal-close" id="closeEditModal">&times;</button>
+        </div>
+        <form id="editStudentForm">
+          <input type="hidden" id="editRecordId" />
+          <div class="form-grid">
+            <div class="form-group full-width">
+              <label for="editStudentName">Full Name *</label>
+              <input type="text" id="editStudentName" required />
+            </div>
+
+            <div class="form-group">
+              <label for="editStudentDept">Department *</label>
+              <select id="editStudentDept" required>
+                <option value="Computer Science">Computer Science</option>
+                <option value="Data Science">Data Science</option>
+                <option value="Business Administration">Business Administration</option>
+                <option value="Electrical Engineering">Electrical Engineering</option>
+                <option value="Mathematics">Mathematics</option>
+                <option value="Design & Media">Design &amp; Media</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="editStudentSemester">Semester</label>
+              <select id="editStudentSemester">
+                <option value="1st Semester">1st Semester</option>
+                <option value="2nd Semester">2nd Semester</option>
+                <option value="3rd Semester">3rd Semester</option>
+                <option value="4th Semester">4th Semester</option>
+                <option value="5th Semester">5th Semester</option>
+                <option value="6th Semester">6th Semester</option>
+                <option value="7th Semester">7th Semester</option>
+                <option value="8th Semester">8th Semester</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="editStudentPhone">Phone</label>
+              <input type="tel" id="editStudentPhone" />
+            </div>
+
+            <div class="form-group">
+              <label for="editStudentGpa">GPA (0.0 - 4.0)</label>
+              <input type="number" id="editStudentGpa" step="0.01" min="0" max="4" />
+            </div>
+
+            <div class="form-group">
+              <label for="editStudentStatus">Status</label>
+              <select id="editStudentStatus">
+                <option value="Active">Active</option>
+                <option value="On Leave">On Leave</option>
+                <option value="Graduated">Graduated</option>
+              </select>
+            </div>
+
+            <div class="form-group full-width">
+              <label for="editStudentAddress">Address</label>
+              <input type="text" id="editStudentAddress" />
+            </div>
+          </div>
+
+          <div style="display: flex; justify-content: flex-end; gap: 0.75rem; margin-top: 1.5rem;">
+            <button type="button" class="btn btn-outline" id="cancelEditModal">Cancel</button>
+            <button type="submit" class="btn btn-primary" id="saveStudentBtn">Update Student</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <footer>
+      <div class="container footer-content">
+        <p>&copy; 2026 EduPulse Student Management System. Built with Flask &amp; SQLite.</p>
+        <div class="footer-links">
+          <a href="index.html">Home</a>
+          <a href="students.html">Students</a>
+          <a href="courses.html">Courses</a>
+          <a href="contact.html">Contact</a>
+        </div>
+      </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script src="js/students.js"></script>
+  </body>
+</html>
