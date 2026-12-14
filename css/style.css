@@ -46,3 +46,16 @@ footer{text-align:center;padding:30px;color:#94a3b8;font-size:14px}
 /* Section Background */
 .section{background:#eef2ff !important}
 .card{background:#fff !important}
+/* Nav Attraction */
+nav a, header a{
+background:linear-gradient(135deg,#6366f1,#8b5cf6) !important;
+color:#fff !important;
+padding:8px 16px !important;
+border-radius:20px !important;
+margin:2px !important;
+font-weight:600 !important;
+}
+nav a:hover, header a:hover{
+transform:translateY(-2px) !important;
+box-shadow:0 5px 15px rgba(99,102,241,.4) !important;
+}
