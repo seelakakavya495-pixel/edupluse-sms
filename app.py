@@ -20,7 +20,9 @@ app.config["SESSION_COOKIE_SAMESITE"] = "Lax"
 
 # Ensure tables and initial sample data exist on startup
 init_db()
-
+@app.route("/")
+def home():
+    return send_from_directory(FRONTEND_DIR, "index.html")
 
 # ---------------------------------------------------------------------------
 # CORS support (helpful if frontend is opened separately via Live Server)
