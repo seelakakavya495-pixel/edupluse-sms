@@ -1,6 +1,6 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap');
 *{margin:0;padding:0;box-sizing:border-box}
-body{font-family:'Inter',Arial,sans-serif;background:#f8fafc;color:#0f172a}
+body{font-family:'Inter',Arial,sans-serif;background:linear-gradient(135deg,#0f2a5a,#1e6fd9);color:#0f172a}
 .container{max-width:1150px;margin:auto;padding:0 20px}
 .navbar{background:#fff;box-shadow:0 1px 10px rgba(0,0,0,.06);position:sticky;top:0;z-index:100}
 .nav-container{max-width:1150px;margin:auto;padding:16px 20px;display:flex;justify-content:space-between;align-items:center}
